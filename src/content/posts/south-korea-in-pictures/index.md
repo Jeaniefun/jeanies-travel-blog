@@ -19,7 +19,7 @@ The hand in my cover photo is hard to miss. Four small Korean characters on a bo
 
 On 10 December, the sea and sky at Homigot were almost the same shade of grey. What I like about this photo is the way the fingertips reach above the horizon. Look down at the water and you can see the reflection of the wrist breaking up in the waves.
 
-This is one of a pair of sculptures known as the Hands of Harmony. One stands on land and the other reaches up from the sea.
+This is one of a pair of sculptures known as the Hands of Harmony. One stands on land and the other reaches up from the sea..
 
 ## A hillside of colour in Busan
 
