@@ -1,8 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import about from '../assets/about.jpg';
+import flight from '../assets/jeanie-flight.png';
+import portrait from '../assets/jeanie-flight-portrait.png';
 import { SITE } from '../site';
 import { getPosts, groupBy } from '../lib/posts';
 
@@ -12,10 +14,31 @@ const rest = posts.filter((post) => post !== lead);
 const latest = rest.slice(0, 6);
 const places = [...groupBy(posts, (post) => (post.data.country ? [post.data.country] : []))];
 const schema = [{ '@type': 'WebSite', name: SITE.name, description: SITE.description, url: SITE.url, inLanguage: SITE.lang }];
+const flightAlt = 'A cartoon girl with round glasses and long flowing hair waves from the window of an orange plane above snowy mountains.';
+const mobileFlight = await getImage({ src: portrait, widths: [480, 800, portrait.width], format: 'webp', quality: 85 });
 ---
 
-<Base schema={schema}>
-  {lead && <Card post={lead} kind="lead" as="h2" />}
+<Base schema={schema} image={flight} imageAlt={flightAlt}>
+  <section class="welcome" aria-labelledby="greeting">
+    <picture>
+      <source media="(max-width: 640px)" srcset={mobileFlight.srcSet.attribute} sizes="100vw" width={portrait.width} height={portrait.height} />
+      <Image src={flight} alt={flightAlt} widths={[960, 1440, flight.width]} sizes="100vw" quality={85} loading="eager" fetchpriority="high" />
+    </picture>
+    <h2 id="greeting">
+      <span class="hello">Welcome to</span>
+      <span class="name">Jeanie's</span>
+      <span>Adventures!</span>
+      <svg aria-hidden="true" viewBox="0 0 340 23" fill="currentColor">
+        <path d="M2 18Q129 -10 337 10Q342 12 332 13Q146 5 7 23Q-2 23 2 18Z" />
+      </svg>
+    </h2>
+  </section>
+  {lead && (
+    <section class="band spotlight" aria-labelledby="featured">
+      <h2 id="featured">{lead.data.featured ? 'Featured story' : 'Latest story'}</h2>
+      <Card post={lead} />
+    </section>
+  )}
   {latest.length > 0 && (
     <section class="band">
       <h2>Latest stories</h2>
@@ -42,3 +65,108 @@ const schema = [{ '@type': 'WebSite', name: SITE.name, description: SITE.descrip
     </div>
   </section>
 </Base>
+
+<style>
+  /* Keep the masthead compact above the poster. */
+  :global(.site:has(.welcome) .top) {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  :global(.site:has(.welcome) .brand) { font-size: clamp(20px, 6.45cqi, 34px); }
+  :global(.site:has(.welcome) .tag) { margin: 0; }
+  :global(.site:has(.welcome) .top nav) { justify-content: center; }
+  @container (min-width: 1040px) {
+    :global(.site:has(.welcome) .top) {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+    }
+    :global(.site:has(.welcome) .top nav) {
+      grid-area: 1 / 2 / 3 / 3;
+      justify-self: end;
+    }
+  }
+  .welcome {
+    position: relative;
+    background: #40bcd4;
+  }
+  .welcome img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #greeting {
+    position: absolute;
+    top: 45%;
+    left: 19%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    text-align: center;
+    width: 4.75em;
+    font-size: 6.55cqi;
+    line-height: 1.06;
+    text-shadow: .026em .038em var(--panel);
+  }
+  #greeting span { display: block; white-space: nowrap; }
+  #greeting .hello {
+    display: flex;
+    align-items: center;
+    gap: .42em;
+    justify-content: center;
+    font: italic 700 .48em/1.15 var(--body);
+    margin-bottom: .12em;
+    text-shadow: none;
+  }
+  .hello::before, .hello::after {
+    content: '';
+    width: 1.15em;
+    height: .09em;
+    border-radius: 100%;
+    background: currentColor;
+  }
+  .name {
+    font-size: 1.36em;
+    color: #fff3d9;
+    paint-order: stroke fill;
+    -webkit-text-stroke: .049em var(--ink);
+    text-shadow: .032em .05em var(--ink);
+    margin-bottom: .045em;
+  }
+  #greeting svg {
+    display: block;
+    width: 85%;
+    margin: .05em auto 0;
+    color: #ff7026;
+  }
+  .spotlight { padding-block: clamp(30px, 3.4cqi, 48px); }
+  .spotlight #featured {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    font-size: clamp(27px, 2.5cqi, 36px);
+    margin-bottom: 22px;
+  }
+  #featured::after {
+    content: '';
+    height: 2px;
+    background: var(--accent);
+    flex: 1;
+  }
+  .spotlight :global(.pic) { aspect-ratio: 16/9; }
+  .spotlight :global(.card h3) { font-size: clamp(28px, 3cqi, 42px); }
+  @container (min-width: 760px) {
+    .spotlight :global(.card) {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4cqi;
+      align-items: center;
+    }
+  }
+  @media (max-width: 640px) {
+    #greeting {
+      left: 50%;
+      top: 20%;
+      font-size: 12cqi;
+    }
+  }
+</style>
