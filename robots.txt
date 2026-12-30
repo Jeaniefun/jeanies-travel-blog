@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeaniefun.github.io/jeanies-travel-blog/sitemap-index.xml
