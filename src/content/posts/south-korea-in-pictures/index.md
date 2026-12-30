@@ -23,11 +23,11 @@ This is one of a pair of sculptures known as the Hands of Harmony. One stands on
 
 ## A hillside of colour in Busan
 
-![Pink, yellow and green homes with bright blue roofs on the hillside at Gamcheon Culture Village](./gamcheon.jpg)
+![Colourful homes and blue rooftops frame a view of the sea between two hills at Gamcheon Culture Village](./gamcheon.jpg)
 
 *Gamcheon Culture Village, Busan · 9 December 2026*
 
-The day before, in Busan, there was just as much grey in the sky. The hillside was a different story. My eye follows the bright blue roofs all the way up the hillside. Did you spot the little white cross on the right?
+The day before, in Busan, there was just as much grey in the sky. The hillside was a different story. My eye follows the bright blue roofs down the hillside. Can you spot the sea between the two hills?
 
 ## Can you follow the stairs?
 
