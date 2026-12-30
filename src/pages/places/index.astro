@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupBy } from '../../lib/posts';
+
+const groups = [...groupBy(await getPosts(), (post) => (post.data.country ? [post.data.country] : []))].sort((a, b) => a[1].name.localeCompare(b[1].name));
+---
+
+<Base title="Places" description="Every country on this blog, with guides and stories from each one.">
+  <header class="head"><h1>Places</h1><p>Every country on this blog, with guides and stories from each one.</p></header>
+  <section class="band">
+    <ul class="spots">
+      {groups.map(([slug, { name, posts }]) => (
+        <li><a href={`/places/${slug}/`}><b>{name}</b><span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

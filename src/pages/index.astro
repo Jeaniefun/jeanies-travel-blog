@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import about from '../assets/about.jpg';
+import { SITE } from '../site';
+import { getPosts, groupBy } from '../lib/posts';
+
+const posts = await getPosts();
+const lead = posts.find((post) => post.data.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== lead);
+const latest = rest.slice(0, 6);
+const places = [...groupBy(posts, (post) => (post.data.country ? [post.data.country] : []))];
+const schema = [{ '@type': 'WebSite', name: SITE.name, description: SITE.description, url: SITE.url, inLanguage: SITE.lang }];
+---
+
+<Base schema={schema}>
+  {lead && <Card post={lead} kind="lead" as="h2" />}
+  {latest.length > 0 && (
+    <section class="band">
+      <h2>Latest stories</h2>
+      <div class="grid">{latest.map((post) => <Card post={post} />)}</div>
+      <p class="more"><a class="btn" href="/archive/">See all posts</a></p>
+    </section>
+  )}
+  {places.length > 0 && (
+    <section class="band alt">
+      <h2>Browse by place</h2>
+      <ul class="spots">
+        {places.map(([slug, { name, posts }]) => (
+          <li><a href={`/places/${slug}/`}><b>{name}</b><span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <section class="band about">
+    <div class="pic"><Image src={about} alt="" widths={[400, 800]} sizes="(min-width: 800px) 480px, 100vw" /></div>
+    <div>
+      <h2>About {SITE.name}</h2>
+      <p>{SITE.about}</p>
+      <p class="more"><a class="btn" href="/about/">Read more</a> <a href="/rss.xml">Follow by RSS</a></p>
+    </div>
+  </section>
+</Base>
