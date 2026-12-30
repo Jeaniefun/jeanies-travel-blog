@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "prebuild": "npm run covers",
     "build": "astro build",
+    "build:pages": "npm run build && node scripts/pages-paths.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
